@@ -1,0 +1,15 @@
+# Config files
+/db_config.php
+.env
+
+# Dependencies
+/node_modules
+/vendor
+
+# System
+.DS_Store
+Thumbs.db
+
+# Debug tools
+/debug_infinity.php
+/debug.php
