@@ -30,9 +30,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     if ($conn->query($sql) === TRUE) {
-        echo "New patient added successfully!";
-        echo "<br><a href='add_patient.html'>Add Another Patient</a>";
-        echo "<br><a href='patient.php'>View All Patients</a>";
+        header("Location: index.html?msg=Patient+added+successfully");
+        exit();
     } else {
         echo "Error: " . $sql . "<br>" . $conn->error;
     }

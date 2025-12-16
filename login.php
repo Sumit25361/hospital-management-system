@@ -1,21 +1,29 @@
 <?php
+session_start();
 include 'db_config.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $username = $_POST['username'];
+    $username = trim($_POST['username']);
     $password = $_POST['password'];
 
-    $stmt = $conn->prepare("SELECT * FROM users WHERE username = ?");
+    $stmt = $conn->prepare("SELECT * FROM admin_login WHERE username = ?");
     $stmt->bind_param('s', $username);
     $stmt->execute();
     $result = $stmt->get_result();
     $user = $result->fetch_assoc();
 
-    if ($user && password_verify($password, $user['password'])) {
+    if (!$user) {
+        header('Location: login.html?error=1');
+        exit();
+    }
+
+    if (password_verify($password, $user['password'])) {
         $_SESSION['user'] = $user;
-        header('Location: index.php');
+        header('Location: index.html');
+        exit();
     } else {
-        echo "Invalid username or password.";
+        header('Location: login.html?error=1');
+        exit();
     }
 }
 ?>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -131,6 +132,7 @@
                 opacity: 0;
                 transform: translateY(-20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -142,18 +144,36 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        .dashboard-buttons a:nth-child(1) { animation: fadeInUp 0.6s ease-out 0.1s both; }
-        .dashboard-buttons a:nth-child(2) { animation: fadeInUp 0.6s ease-out 0.2s both; }
-        .dashboard-buttons a:nth-child(3) { animation: fadeInUp 0.6s ease-out 0.3s both; }
-        .dashboard-buttons a:nth-child(4) { animation: fadeInUp 0.6s ease-out 0.4s both; }
-        .dashboard-buttons a:nth-child(5) { animation: fadeInUp 0.6s ease-out 0.5s both; }
-        .dashboard-buttons a:nth-child(6) { animation: fadeInUp 0.6s ease-out 0.6s both; }
+        .dashboard-buttons a:nth-child(1) {
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .dashboard-buttons a:nth-child(2) {
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .dashboard-buttons a:nth-child(3) {
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .dashboard-buttons a:nth-child(4) {
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        .dashboard-buttons a:nth-child(5) {
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+
+        .dashboard-buttons a:nth-child(6) {
+            animation: fadeInUp 0.6s ease-out 0.6s both;
+        }
 
         /* Responsive design */
         @media (max-width: 768px) {
@@ -183,6 +203,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <div class="header">
@@ -196,7 +217,7 @@
                     <span>Add New Patient</span>
                 </button>
             </a>
-            <a href="employee.html">
+            <a href="employee.php">
                 <button class="btn">
                     <span class="btn-icon">👥</span>
                     <span>All Employee Info</span>
@@ -220,7 +241,7 @@
                     <span>Patient Discharge</span>
                 </button>
             </a>
-            <a href="logout.html">
+            <a href="logout.php">
                 <button class="btn">
                     <span class="btn-icon">🚪</span>
                     <span>Logout</span>
@@ -228,5 +249,41 @@
             </a>
         </div>
     </div>
+    <script>
+        // Check for success message in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const msg = urlParams.get('msg');
+
+        if (msg) {
+            // Create a nice popup
+            const popup = document.createElement('div');
+            popup.style.position = 'fixed';
+            popup.style.top = '20px';
+            popup.style.left = '50%';
+            popup.style.transform = 'translateX(-50%)';
+            popup.style.background = '#06d6a0'; // Success color
+            popup.style.color = '#fff';
+            popup.style.padding = '15px 30px';
+            popup.style.borderRadius = '8px';
+            popup.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+            popup.style.zIndex = '1000';
+            popup.style.fontWeight = 'bold';
+            popup.style.animation = 'slideDown 0.5s ease-out';
+            popup.innerText = msg;
+
+            document.body.appendChild(popup);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                popup.style.opacity = '0';
+                popup.style.transition = 'opacity 0.5s';
+                setTimeout(() => popup.remove(), 500);
+            }, 3000);
+
+            // Clean URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
 </body>
+
 </html>

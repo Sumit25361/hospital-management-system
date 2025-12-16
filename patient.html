@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -192,6 +193,7 @@
                 opacity: 0;
                 transform: translateY(-30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -203,6 +205,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -239,7 +242,8 @@
                 font-size: 0.95rem;
             }
 
-            th, td {
+            th,
+            td {
                 padding: 14px 10px;
                 font-size: 0.85rem;
             }
@@ -267,7 +271,8 @@
                 font-size: 1.5rem;
             }
 
-            th, td {
+            th,
+            td {
                 padding: 12px 8px;
                 font-size: 0.8rem;
             }
@@ -283,6 +288,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <!-- Enhanced header with badge -->
@@ -314,27 +320,43 @@
                     </thead>
                     <tbody>
                         <?php if ($result->num_rows > 0): ?>
-                            <?php while ($row = $result->fetch_assoc()): ?>
-                                <tr>
-                                    <td><?php echo htmlspecialchars($row['id']); ?></td>
-                                    <td><?php echo htmlspecialchars($row['number']); ?></td>
-                                    <td><?php echo htmlspecialchars($row['name']); ?></td>
-                                    <td><?php echo htmlspecialchars($row['gender']); ?></td>
-                                    <td><span class="status-badge"><?php echo htmlspecialchars($row['disease']); ?></span></td>
-                                    <td><?php echo htmlspecialchars($row['room']); ?></td>
-                                    <td><?php echo htmlspecialchars($row['time']); ?></td>
-                                    <td>$<?php echo htmlspecialchars($row['deposit']); ?></td>
-                                </tr>
-                            <?php endwhile; ?>
+                        <?php while ($row = $result->fetch_assoc()): ?>
+                        <tr>
+                            <td>
+                                <?php echo htmlspecialchars($row['id']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($row['number']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($row['name']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($row['gender']); ?>
+                            </td>
+                            <td><span class="status-badge">
+                                    <?php echo htmlspecialchars($row['disease']); ?>
+                                </span></td>
+                            <td>
+                                <?php echo htmlspecialchars($row['room']); ?>
+                            </td>
+                            <td>
+                                <?php echo htmlspecialchars($row['time']); ?>
+                            </td>
+                            <td>$
+                                <?php echo htmlspecialchars($row['deposit']); ?>
+                            </td>
+                        </tr>
+                        <?php endwhile; ?>
                         <?php else: ?>
-                            <tr>
-                                <td colspan="8">
-                                    <div class="empty-message">
-                                        <div class="empty-icon">📋</div>
-                                        <p>No patient records found. Check back soon.</p>
-                                    </div>
-                                </td>
-                            </tr>
+                        <tr>
+                            <td colspan="8">
+                                <div class="empty-message">
+                                    <div class="empty-icon">📋</div>
+                                    <p>No patient records found. Check back soon.</p>
+                                </div>
+                            </td>
+                        </tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -342,4 +364,6 @@
         </div>
     </div>
 </body>
+
 </html>
+<?php if(isset($conn)) $conn->close(); ?>
